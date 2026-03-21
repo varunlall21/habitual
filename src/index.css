@@ -1,0 +1,204 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-indigo-600: #6366f1;
+  --color-indigo-500: #818cf8;
+  --color-indigo-50: #eef2ff;
+}
+
+/* ── Base ── */
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #f8f9fb;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.dark body,
+body:where(.dark *) {
+  background: #000000;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* ── Focus rings (accessibility) ── */
+:focus-visible {
+  outline: 2px solid #6366f1;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid #6366f1;
+  outline-offset: 2px;
+}
+
+/* ── Smooth selection ── */
+::selection {
+  background: #c7d2fe;
+  color: #312e81;
+}
+.dark ::selection {
+  background: #4338ca;
+  color: #e0e7ff;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #1c1c1c;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #252525;
+}
+
+/* Firefox scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #d1d5db transparent;
+}
+.dark * {
+  scrollbar-color: #1c1c1c transparent;
+}
+
+/* ── Animations ── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.6; }
+}
+
+.animate-fadeIn   { animation: fadeIn 0.3s ease-out both; }
+.animate-scaleIn  { animation: scaleIn 0.2s ease-out both; }
+.animate-slideUp  { animation: slideUp 0.35s ease-out both; }
+.animate-pulse-soft { animation: pulse-soft 2s ease-in-out infinite; }
+
+/* Stat flash — highlights a number when it changes */
+@keyframes stat-flash {
+  0%   { color: inherit; }
+  20%  { color: #818cf8; transform: scale(1.08); }
+  100% { color: inherit; transform: scale(1); }
+}
+.dark .animate-stat-flash {
+  animation: stat-flash 0.6s ease-out;
+}
+.animate-stat-flash {
+  animation: stat-flash 0.6s ease-out;
+  display: inline-block;
+}
+
+/* Stagger children */
+.stagger-children > * { animation: fadeIn 0.3s ease-out both; }
+.stagger-children > *:nth-child(1) { animation-delay: 0.00s; }
+.stagger-children > *:nth-child(2) { animation-delay: 0.05s; }
+.stagger-children > *:nth-child(3) { animation-delay: 0.10s; }
+.stagger-children > *:nth-child(4) { animation-delay: 0.15s; }
+.stagger-children > *:nth-child(5) { animation-delay: 0.20s; }
+.stagger-children > *:nth-child(6) { animation-delay: 0.25s; }
+.stagger-children > *:nth-child(7) { animation-delay: 0.30s; }
+.stagger-children > *:nth-child(8) { animation-delay: 0.35s; }
+
+/* ── Card base ── */
+.card {
+  background: white;
+  border-radius: 16px;
+  border: 1px solid #f1f2f4;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.02);
+  transition: box-shadow 0.2s ease, transform 0.2s ease, background-color 0.3s ease, border-color 0.3s ease;
+}
+.card:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06), 0 1px 3px rgba(0,0,0,0.04);
+}
+.dark .card {
+  background: #0a0a0a;
+  border-color: #141414;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2), 0 1px 2px rgba(0,0,0,0.1);
+}
+.dark .card:hover {
+  box-shadow: 0 4px 16px rgba(99,102,241,0.08), 0 1px 3px rgba(0,0,0,0.2);
+}
+
+.card-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #9ca3af;
+  margin-bottom: 14px;
+}
+.dark .card-label {
+  color: #6b7280;
+}
+
+/* ── Tooltip base ── */
+.tooltip {
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: #1f2937;
+  color: white;
+  pointer-events: none;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  z-index: 100;
+  white-space: nowrap;
+}
+.dark .tooltip {
+  background: #1c1c1c;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+/* ── Recharts overrides ── */
+.recharts-tooltip-wrapper {
+  filter: drop-shadow(0 4px 12px rgba(0,0,0,0.08));
+}
+.dark .recharts-tooltip-wrapper {
+  filter: drop-shadow(0 4px 12px rgba(0,0,0,0.3));
+}
+.recharts-default-tooltip {
+  border: none !important;
+  border-radius: 10px !important;
+  padding: 8px 12px !important;
+  font-size: 12px !important;
+}
+.dark .recharts-default-tooltip {
+  background: #111111 !important;
+  color: #e2e8f0 !important;
+}
+
+/* ── Dark mode transitions ── */
+.dark-transition,
+.dark-transition * {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
